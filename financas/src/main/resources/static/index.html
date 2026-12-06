@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="menu">
+    <div class="logo">Fin<span>anças</span></div>
+    <button class="ativo" data-pagina="dashboard">Visão geral</button>
+    <button data-pagina="transacoes">Transações</button>
+    <button data-pagina="metas">Metas</button>
+    <button data-pagina="contas">Contas fixas</button>
+    <button data-pagina="relatorios">Relatórios</button>
+    <button data-pagina="config">Configurações</button>
+</nav>
+
+<main>
+    <section id="dashboard" class="pagina">
+        <h1 id="saudacao">Visão geral</h1>
+        <div id="saude"></div>
+        <div id="cartoes" class="grade"></div>
+        <h2 class="titulo-secao">Onde está meu dinheiro</h2>
+        <div id="carteiras" class="grade"></div>
+        <div class="card"><h2>Progresso das metas</h2><div id="progressoMetas"></div></div>
+        <div class="card"><h2>Próximas contas</h2><div id="proximas"></div></div>
+    </section>
+
+    <section id="transacoes" class="pagina" hidden>
+        <h1>Transações</h1>
+        <div class="card">
+            <h2>Nova transação</h2>
+            <form id="formulario" class="form">
+                <input id="descricao" placeholder="Descrição" required>
+                <input id="valor" type="number" step="0.01" placeholder="Valor (R$)" required>
+                <select id="categoria"></select>
+                <input id="data" type="date" required>
+                <select id="tipo">
+                    <option value="DESPESA">Despesa</option>
+                    <option value="RECEITA">Receita</option>
+                </select>
+                <select id="status">
+                    <option value="PAGO">Pago</option>
+                    <option value="RECEBIDO">Recebido</option>
+                    <option value="PENDENTE">Pendente</option>
+                </select>
+                <select id="forma">
+                    <option value="PIX">Pix</option>
+                    <option value="DINHEIRO">Dinheiro</option>
+                </select>
+                <button class="primario">Adicionar</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>Histórico</h2>
+            <div class="form">
+                <input id="filtroMes" type="month">
+                <select id="filtroCategoria"></select>
+                <select id="filtroTipo">
+                    <option value="">Todos os tipos</option>
+                    <option value="DESPESA">Despesas</option>
+                    <option value="RECEITA">Receitas</option>
+                </select>
+            </div>
+            <div id="lista"></div>
+        </div>
+    </section>
+
+    <section id="metas" class="pagina" hidden>
+        <h1>Minhas metas</h1>
+        <div class="card">
+            <h2>Nova meta</h2>
+            <form id="formMeta" class="form">
+                <input id="metaNome" placeholder="Objetivo (ex: Celular)" required>
+                <input id="metaTotal" type="number" step="0.01" placeholder="Valor total (R$)" required>
+                <input id="metaGuardado" type="number" step="0.01" placeholder="Já guardado (R$)">
+                <input id="metaPrazo" type="date">
+                <select id="metaPrioridade">
+                    <option value="ALTA">Prioridade alta</option>
+                    <option value="MEDIA" selected>Prioridade média</option>
+                    <option value="BAIXA">Prioridade baixa</option>
+                </select>
+                <select id="metaModalidade">
+                    <option value="URGENTE">Urgente</option>
+                    <option value="EQUILIBRADO" selected>Equilibrado</option>
+                    <option value="TRANQUILO">Tranquilo</option>
+                </select>
+                <button class="primario">Adicionar</button>
+            </form>
+            <p class="suave">O prazo é opcional.</p>
+        </div>
+        <div id="listaMetas"></div>
+    </section>
+
+    <section id="contas" class="pagina" hidden>
+        <h1>Contas fixas</h1>
+        <div class="card">
+            <h2>Nova conta</h2>
+            <form id="formConta" class="form">
+                <input id="nomeConta" placeholder="Nome (ex: Internet)" required>
+                <input id="valorConta" type="number" step="0.01" placeholder="Valor (R$)" required>
+                <input id="diaConta" type="number" min="1" max="31" placeholder="Dia do vencimento" required>
+                <select id="categoriaConta"></select>
+                <input id="parcelasConta" type="number" min="1" placeholder="Parcelas (vazio = todo mês)">
+                <button class="primario">Adicionar</button>
+            </form>
+        </div>
+        <div class="card"><div id="listaContas"></div></div>
+    </section>
+
+    <section id="relatorios" class="pagina" hidden>
+        <h1>Relatórios</h1>
+        <div id="conteudoRelatorios"></div>
+    </section>
+
+    <section id="config" class="pagina" hidden>
+        <h1>Configurações</h1>
+        <div class="card">
+            <form id="formConfig" class="form">
+                <input id="cfg_nome" placeholder="Seu nome">
+                <input id="cfg_renda" type="number" step="0.01" placeholder="Renda mensal (R$)">
+                <input id="cfg_orcamento" type="number" step="0.01" placeholder="Orçamento do mês (R$)">
+                <input id="cfg_economia" type="number" step="0.01" placeholder="Meta de economia do mês (R$)">
+                <input id="cfg_saldoDinheiro" type="number" step="0.01" placeholder="Tenho hoje em dinheiro (R$)">
+                <input id="cfg_saldoPix" type="number" step="0.01" placeholder="Tenho hoje no Pix/conta (R$)">
+                <button class="primario">Salvar</button>
+            </form>
+            <p class="suave">O orçamento e a economia valem para o mês atual e passam para os próximos até você mudar.</p>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

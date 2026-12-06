@@ -1,0 +1,66 @@
+:root{--bg:#f4f1ea;--card:#fff;--texto:#262626;--suave:#85857d;--borda:#ebe6dc;--verde:#3b6e55;--verde-claro:#e3efe8;--grafite:#2f3130}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--texto);font-family:"Segoe UI",system-ui,sans-serif;display:flex;min-height:100vh;line-height:1.45}
+
+.menu{width:230px;background:var(--grafite);padding:28px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{color:#fff;font-size:22px;font-weight:700;margin:0 12px 28px;letter-spacing:-.5px}
+.logo span{color:#8fc0a5}
+.menu button{background:none;border:0;color:#b9bbb6;text-align:left;padding:11px 14px;border-radius:10px;font-size:15px;cursor:pointer;transition:.15s}
+.menu button:hover{background:#3d403e;color:#fff}
+.menu button.ativo{background:var(--verde);color:#fff;font-weight:600}
+
+main{flex:1;padding:40px 36px;max-width:1040px;margin:0 auto;width:100%}
+h1{font-size:28px;margin:0 0 24px;font-weight:700;letter-spacing:-.5px}
+h2{font-size:15px;margin:0 0 14px;font-weight:600}
+.titulo-secao{margin:26px 0 12px;color:var(--suave);text-transform:uppercase;font-size:12px;letter-spacing:1px}
+
+.card{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(40,40,30,.05)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.grade .card{margin:0;transition:.15s}
+.grade .card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(40,40,30,.08)}
+#cartoes .card:first-child{background:linear-gradient(135deg,#3b6e55,#2c5340);color:#fff;border:0}
+#cartoes .card:first-child .rotulo{color:#cfe3d7}
+.rotulo{color:var(--suave);font-size:13px}
+.valor{font-size:24px;font-weight:700;margin-top:8px;letter-spacing:-.5px}
+.suave{color:var(--suave)}
+.verde{color:var(--verde);font-weight:600}
+.alerta{color:#a03a2c;font-weight:600}
+
+.saude{border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.saude b{display:block;font-size:19px;margin-bottom:4px}
+.saude.ok{background:var(--verde-claro);color:#2c5340}
+.saude.atencao{background:#f7edd0;color:#7a5f17}
+.saude.acima{background:#f4ddd8;color:#8a3327}
+.saude.neutro{background:#ece8df;color:var(--suave)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:10px}
+input,select{padding:11px 12px;border:1px solid var(--borda);border-radius:10px;font-size:14px;background:#fbfaf7;font-family:inherit;color:var(--texto)}
+input:focus,select:focus{outline:2px solid var(--verde-claro);border-color:var(--verde)}
+main button{padding:10px 16px;border:1px solid var(--borda);border-radius:10px;background:#fff;cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
+main button:hover{background:#f3f0e9}
+main button.primario{background:var(--verde);color:#fff;border-color:var(--verde);font-weight:600}
+main button.primario:hover{background:#2f5a46}
+
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)}
+.linha:last-child{border-bottom:0}
+.linha small{display:block;color:var(--suave);margin-top:2px}
+.dir{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.barra{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.barra b{text-align:right;font-weight:600}
+.trilho{background:#eee9df;border-radius:8px;height:11px;overflow:hidden}
+.trilho div{height:100%;border-radius:8px;transition:width .4s}
+.b-verde{background:var(--verde)}
+.b-grafite{background:#6b6d69}
+
+@media(max-width:768px){
+  body{flex-direction:column}
+  .menu{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex-direction:row;padding:6px;z-index:10;overflow-x:auto;gap:2px}
+  .logo{display:none}
+  .menu button{flex:1;text-align:center;font-size:12px;padding:10px 8px;white-space:nowrap}
+  main{padding:22px 16px 90px}
+  h1{font-size:24px}
+  .barra{grid-template-columns:90px 1fr 85px;font-size:12px}
+}
+@media(max-width:768px){input,select{font-size:16px}}
