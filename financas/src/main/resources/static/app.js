@@ -363,15 +363,18 @@ function renderRelatorios() {
 }
 
 // ---------- Configurações ----------
-$("formConfig").addEventListener("submit", (e) => {
+$("formConfig").addEventListener("submit", async (e) => {
   e.preventDefault();
   const novo = {};
   campos.forEach((k) => (novo[k] = $("cfg_" + k).value));
   const mes = mesDe(new Date());
   const plano = { mes, orcamento: numero($("cfg_orcamento").value) || 0, economia: numero($("cfg_economia").value) || 0 };
-  Promise.all([enviar("/config", "PUT", novo), enviar("/plano/" + mes, "PUT", plano)])
-    .then(carregarTudo)
-    .then(() => alert("Configurações salvas!"));
+  const r1 = await enviar("/config", "PUT", novo);
+  const r2 = await enviar("/plano/" + mes, "PUT", plano);
+  if (!r1.ok || !r2.ok) { alert("Erro ao salvar (config: " + r1.status + ", plano: " + r2.status + ")"); return; }
+  console.log("Config salva no servidor:", await r1.json());
+  await carregarTudo();
+  alert("Configurações salvas!");
 });
 
 // ---------- Carregar tudo ----------
